@@ -135,14 +135,36 @@ elimination. Check status via `gh api repos/GoCarrot/<repo>/commits/<sha>/status
 
 Unity carries its version in files, not tags. In the unity worktree:
 
-1. `VERSION`: `<ver>` (drop the beta/rc suffix).
-2. `native.config.yml`: bump `ios` + `android` to `<ver>` (the finalized natives).
+1. `VERSION`: `<ver>`. A beta keeps the suffix (`4.3.18.beta0`). An rc or final drops
+   it (`4.3.18.rc0` → `4.3.18`).
+2. `native.config.yml`: pin `ios` and `android` for the promote. A beta pins the beta
+   natives if they exist. An rc may pin native betas, rcs or released natives; check
+   the native tags before choosing. A final pins the finalized natives. Alpha promotes
+   haven't been used for Unity, but nothing rules one out.
 3. Changelog roll (Step 1) if any unreleased entries remain.
-4. Commit `Promote to: <ver>` (VERSION + native.config; changelog roll is a
-   separate preceding commit). Push to `<stable>`.
+4. Commit `Promote to: <tag>` (VERSION + native.config; changelog roll is a separate
+   preceding commit). `<tag>` is the full version with its suffix (`4.3.18.beta0`,
+   `4.3.18.rc0`, `4.3.18`), even when VERSION drops it. Push to `<stable>`.
 
-CI tags `<ver>` → tagged-build downloads the now-live natives, builds the
+CI tags `<tag>` → tagged-build downloads the now-live natives, builds the
 `.unitypackage` + UPM package, `deploy_versioned` to S3.
+
+### Prerelease promotes on UPM
+
+A prerelease promote (`betaN`, `rcN`) publishes to UPM. CI sets the `package.json`
+version to `0.XYZ.N` (`4.3.18.beta0` → `0.4318.0`) and pushes it to the `X.Y` branch.
+A `#X.Y` project with a `packages-lock.json` keeps its commit. One that adds the URL,
+adds it again, or has no lock file gets the prerelease, despite the lower version
+number. This is expected and needs no per-release sign-off.
+
+### QA builds from `<stable>`
+
+Every commit on `<stable>` also goes to S3 `unity/dev/`. The S3 objects expire after 7
+days. A stable branch listed in `UPM_DEV_BRANCHES` (Rakefile) also publishes to UPM
+`dev-X.Y`; today that's `4.3-stable` → `dev-4.3`. The `dev-X.Y` branch doesn't expire
+and moves with each commit. Pin QA to the full `upm-package-teak` commit hash on
+`dev-X.Y`, not the teak-unity SHA. Each dev commit records the teak-unity SHA in its
+`Source-Commit:` line.
 
 ## Step 5 — Deploy as latest   👤 HUMAN gate
 
