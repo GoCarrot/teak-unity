@@ -138,7 +138,7 @@ Unity carries its version in files, not tags. In the unity worktree:
 1. `VERSION`: `<ver>`. A beta keeps the suffix (`4.3.18.beta0`). An rc or final drops
    it (`4.3.18.rc0` → `4.3.18`).
 2. `native.config.yml`: pin `ios` and `android` per promote kind. A beta pins the beta
-   natives. An rc0 may pin current natives. An rc1 or later, and a final, pin the
+   natives, if the natives have one. An rc0 may pin current natives. An rc1 or later, and a final, pin the
    finalized natives. Unity has no alpha promote.
 3. Changelog roll (Step 1) if any unreleased entries remain.
 4. Commit `Promote to: <tag>` (VERSION + native.config; changelog roll is a separate
@@ -152,14 +152,15 @@ CI tags `<tag>` → tagged-build downloads the now-live natives, builds the
 
 A prerelease promote (`betaN`, `rcN`) publishes to UPM. CI sets the `package.json`
 version to `0.XYZ.N` (`4.3.18.beta0` → `0.4318.0`) and pushes it to the `X.Y` branch.
-A customer on `#X.Y` gets it when they add or re-resolve the package. Unity locks a Git
+A customer on `#X.Y` gets it when they add the URL, or add it again. Unity locks a Git
 branch dependency to a commit until then. A prerelease landing on `X.Y` is expected and
 needs no per-release sign-off.
 
 ### QA builds from `<stable>`
 
-Every commit on `<stable>` also goes to UPM `dev-X.Y` (for `4.3-stable`, `dev-4.3`) and
-S3 `unity/dev/`. The S3 objects expire after 7 days; the `dev-X.Y` branch doesn't expire
+Every commit on `<stable>` also goes to S3 `unity/dev/`. The S3 objects expire after 7
+days. A stable branch listed in `UPM_DEV_BRANCHES` (Rakefile) also publishes to UPM
+`dev-X.Y`; today that's `4.3-stable` → `dev-4.3`. The `dev-X.Y` branch doesn't expire
 and moves with each commit. Pin QA to the full `upm-package-teak` commit hash on
 `dev-X.Y`, not the teak-unity SHA. Each dev commit records the teak-unity SHA in its
 `Source-Commit:` line.
