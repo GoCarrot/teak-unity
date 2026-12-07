@@ -135,23 +135,33 @@ elimination. Check status via `gh api repos/GoCarrot/<repo>/commits/<sha>/status
 
 Unity carries its version in files, not tags. In the unity worktree:
 
-1. `VERSION`: `<ver>`. For a beta, keep the suffix (`4.3.18.beta0`). For an rc or final, drop it.
-2. `native.config.yml`: bump `ios` + `android` to `<ver>` (the finalized natives).
+1. `VERSION`: `<ver>`. A beta keeps the suffix (`4.3.18.beta0`). An rc or final drops
+   it (`4.3.18.rc0` → `4.3.18`).
+2. `native.config.yml`: pin `ios` and `android` per promote kind. A beta pins the beta
+   natives. An rc0 may pin current natives (`4.3.12.rc0` pins iOS `4.3.12.rc0` and
+   Android `4.3.11`). An rc1 or later, and a final, pin the finalized natives. Unity
+   has no alpha promote; no teak-unity tag is an alpha.
 3. Changelog roll (Step 1) if any unreleased entries remain.
-4. Commit `Promote to: <ver>` (VERSION + native.config; changelog roll is a
-   separate preceding commit). Push to `<stable>`.
+4. Commit `Promote to: <tag>` (VERSION + native.config; changelog roll is a separate
+   preceding commit). `<tag>` is the full version with its suffix (`4.3.18.beta0`,
+   `4.3.18.rc0`, `4.3.18`), even when VERSION drops it. Push to `<stable>`.
 
-CI tags `<ver>` → tagged-build downloads the now-live natives, builds the
+CI tags `<tag>` → tagged-build downloads the now-live natives, builds the
 `.unitypackage` + UPM package, `deploy_versioned` to S3.
 
 ### Prerelease promotes on UPM
 
-A prerelease promote (`X.Y.Z.alphaN`, `betaN`, `rcN`) still publishes to UPM. CI sets
-the `package.json` version to `0.XYZ.N` (`4.3.18.beta0` → `0.4318.0`) and pushes it to
-the `X.Y` branch, the one customers pin as `#X.Y` for any `X.Y.x`. That's expected:
-alex accepted the 4.3.18 beta0 landing on `#4.3` on 2026-12-07. Every commit on
-`4.3-stable` also goes to UPM `dev-4.3` and S3 `unity/dev/` (expired after 7 days), so
-QA can test a build without a promote.
+A prerelease promote (`X.Y.Z.alphaN`, `betaN`, `rcN`) publishes to UPM. CI sets the
+`package.json` version to `0.XYZ.N` (`4.3.18.beta0` → `0.4318.0`) and pushes it to the
+`X.Y` branch. Customers on `#X.Y` pick it up, since that branch is what they pin to
+take any `X.Y.x`. A prerelease landing on `X.Y` is expected and needs no per-release
+sign-off.
+
+### QA builds from `<stable>`
+
+Every commit on `<stable>` also goes to UPM `dev-X.Y` (for `4.3-stable`, `dev-4.3`) and
+S3 `unity/dev/`. The S3 objects expire after 7 days; the `dev-X.Y` branch doesn't expire
+and moves with each commit, so pin QA to a commit SHA.
 
 ## Step 5 — Deploy as latest   👤 HUMAN gate
 
