@@ -137,9 +137,10 @@ Unity carries its version in files, not tags. In the unity worktree:
 
 1. `VERSION`: `<ver>`. A beta keeps the suffix (`4.3.18.beta0`). An rc or final drops
    it (`4.3.18.rc0` → `4.3.18`).
-2. `native.config.yml`: pin `ios` and `android` per promote kind. A beta pins the beta
-   natives, if the natives have one. An rc0 may pin current natives. An rc1 or later,
-   and a final, pin the finalized natives. Unity has no alpha promote.
+2. `native.config.yml`: pin `ios` and `android` for the promote. A beta pins the beta
+   natives if they exist. An rc may pin native rcs or released natives; check the
+   native tags before choosing. A final pins the finalized natives. Alpha promotes
+   haven't been used for Unity, but nothing rules one out.
 3. Changelog roll (Step 1) if any unreleased entries remain.
 4. Commit `Promote to: <tag>` (VERSION + native.config; changelog roll is a separate
    preceding commit). `<tag>` is the full version with its suffix (`4.3.18.beta0`,
@@ -152,9 +153,10 @@ CI tags `<tag>` → tagged-build downloads the now-live natives, builds the
 
 A prerelease promote (`betaN`, `rcN`) publishes to UPM. CI sets the `package.json`
 version to `0.XYZ.N` (`4.3.18.beta0` → `0.4318.0`) and pushes it to the `X.Y` branch.
-A customer on `#X.Y` gets it when they add the URL, or add it again. Unity locks a Git
-branch dependency to a commit until then. A prerelease landing on `X.Y` is expected and
-needs no per-release sign-off.
+The commit lands on the `X.Y` branch, but a `#X.Y` customer doesn't get a prerelease:
+its `package.json` version is `0.XYZ.N`, which doesn't match and is lower than the
+released `X.Y.Z`. A prerelease landing on `X.Y` is expected and needs no per-release
+sign-off.
 
 ### QA builds from `<stable>`
 
