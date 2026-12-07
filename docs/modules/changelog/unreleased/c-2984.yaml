@@ -1,0 +1,2 @@
+bug:
+  - "Fixed Android games minified with R8 not reporting the Teak Unity SDK version."
