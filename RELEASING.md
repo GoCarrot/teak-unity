@@ -135,7 +135,7 @@ elimination. Check status via `gh api repos/GoCarrot/<repo>/commits/<sha>/status
 
 Unity carries its version in files, not tags. In the unity worktree:
 
-1. `VERSION`: `<ver>` (drop the beta/rc suffix).
+1. `VERSION`: `<ver>`. For a beta, keep the suffix (`4.3.18.beta0`). For an rc or final, drop it.
 2. `native.config.yml`: bump `ios` + `android` to `<ver>` (the finalized natives).
 3. Changelog roll (Step 1) if any unreleased entries remain.
 4. Commit `Promote to: <ver>` (VERSION + native.config; changelog roll is a
@@ -143,6 +143,15 @@ Unity carries its version in files, not tags. In the unity worktree:
 
 CI tags `<ver>` → tagged-build downloads the now-live natives, builds the
 `.unitypackage` + UPM package, `deploy_versioned` to S3.
+
+### Prerelease promotes on UPM
+
+A prerelease promote (`X.Y.Z.alphaN`, `betaN`, `rcN`) still publishes to UPM. CI sets
+the `package.json` version to `0.XYZ.N` (`4.3.18.beta0` → `0.4318.0`) and pushes it to
+the `X.Y` branch, the one customers pin as `#X.Y` for any `X.Y.x`. That's expected:
+alex accepted the 4.3.18 beta0 landing on `#4.3` on 2026-12-07. Every commit on
+`4.3-stable` also goes to UPM `dev-4.3` and S3 `unity/dev/` (expired after 7 days), so
+QA can test a build without a promote.
 
 ## Step 5 — Deploy as latest   👤 HUMAN gate
 
