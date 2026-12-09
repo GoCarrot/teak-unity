@@ -2,7 +2,7 @@ new:
   - "Added ``ReportStoreKit2Transaction`` for reporting iOS purchases made through StoreKit 2, which Unity IAP 5 uses on iOS 15 and later. Pass the order's ``Info.Apple.jwsRepresentation``."
 enhancement:
   - "iOS: Requests to the Teak API that get no reply (a timeout, a dropped connection) or a server error are now retried. Identify, player property and event requests are retried up to three times, after about 2, 10 and 30 seconds. Other requests are retried once, after about 2 seconds. A call that reports a result reports the failure after the last retry."
-  - "Android: Requests that time out, can't connect or get a server error are now retried, once after about 2 seconds by default. Teak's server can set a different schedule, as it does for events, player properties and identifying the user. A call that reports a result reports the failure after the last retry. Notification receipts and push health checks are not retried by default."
+  - "Android: Requests to the Teak API that time out, can't connect, lose their connection or get a server error are now retried. Identify, player property and event requests are retried up to three times, after about 2, 10 and 30 seconds. Other requests are retried once, after about 2 seconds. A call that reports a result reports the failure after the last retry. Notification receipts and push health checks are not retried."
   - "Requests now use a per-game timeout set by Teak, 60 seconds by default. On Android, a connection that stops replying no longer holds up the requests behind it."
   - "Improved internal logging and error reporting."
 bug:
