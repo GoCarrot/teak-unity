@@ -36,4 +36,4 @@ bug:
   - "Android: Google Play purchases that complete while the game isn't running, such as a pending payment that clears later, are now sent to Teak the next time the game opens, if the game hasn't consumed them yet. Only purchases from the last 7 days are sent."
   - "Android: Animated notifications are re-displayed after the screen turns off, so they animate again, as long as the game is still running in memory. Teak checks the screen less often as time passes, so this can take 15 minutes or more."
 upgrade_note:
-  - "iOS: Xcode 15.4 or later is now required to build the exported Xcode project."
+  - "iOS: The minimum supported Xcode version is now 15.4, matching Teak's iOS SDK. Older versions are no longer tested."
