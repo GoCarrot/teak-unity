@@ -45,12 +45,12 @@ The version control structure for the Teak SDK, distributed via UPM, matches thi
 ----
 {
   "dependencies": {
-    "io.teak.unity.sdk": "https://github.com/GoCarrot/upm-package-teak.git#4.3.0"
+    "io.teak.unity.sdk": "https://github.com/GoCarrot/upm-package-teak.git#4.3.18"
   }
 }
 ----
 
-You will always use version `4.3.0`, even when new versions come out
+You will always use version `4.3.18`, even when new versions come out
 
 .If you use
 [source, json]

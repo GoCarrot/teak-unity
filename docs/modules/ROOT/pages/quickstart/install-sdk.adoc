@@ -25,7 +25,7 @@ image:start/addpackage.png[Add package to Unity from git,width=256,role="related
 https://github.com/GoCarrot/upm-package-teak.git
 ----
 +
-TIP: For reproducible builds, pin to a specific version by appending `#<version>` to the URL, e.g. `\https://github.com/GoCarrot/upm-package-teak.git#4.3.10`. See xref:upm.adoc[Unity Package Manager] for all version pinning options.
+TIP: For reproducible builds, pin to a specific version by appending `#<version>` to the URL, e.g. `\https://github.com/GoCarrot/upm-package-teak.git#4.3.18`. See xref:upm.adoc[Unity Package Manager] for all version pinning options.
 
 . Click the btn:[Add] button.
 
