@@ -255,9 +255,9 @@ void MyRewardListener(TeakReward reward)
 
 Whole numbers arrive as `long` and fractions as `double`.
 
-We recommend SDK 4.4 or later for fractional rewards. Unity SDKs before 4.4 misread fractions on devices with a comma decimal separator: de-DE `0.1` reads as `1`, and fr-FR `0.1` reads as `0`.
+Unity SDKs before 4.3.18 misread fractions on devices with a comma decimal separator: de-DE `0.1` reads as `1`, and fr-FR `0.1` reads as `0`.
 
-Fractional values arrive as doubles, so long or high-precision values can lose precision before the conversion runs. Converting to `decimal` afterward does not recover the lost digits.
+Fractional values arrive as doubles, so long or high-precision values can lose precision. Converting to `decimal` afterward does not recover the lost digits.
 
 And then adding it to the `Teak.Instance.OnReward` event during `Awake()` in any `MonoBehaviour`:
 
@@ -588,6 +588,20 @@ Teak.Instance.IncrementEvent("coin_source", "slot", "Happy Land Slots", 1000000)
 == Payment Reporting
 
 Teak will automatically collect information for in-app purchases made using the platform app store on iOS, Android, and Amazon Fire devices.
+
+On iOS, Teak doesn't automatically collect purchases made through StoreKit 2, which Unity IAP 5 uses on iOS 15 and later. Report each one with:
+
+doxygen2adoc:ReportStoreKit2Transaction(string)[]
+
+.Example
+[source]
+----
+storeController.OnPurchaseConfirmed += (Order order) => {
+    Teak.Instance.ReportStoreKit2Transaction(order.Info.Apple?.jwsRepresentation);
+};
+----
+
+This is safe to call on every platform: it does nothing outside iOS, or when there's no JWS.
 
 On Facebook Canvas, if you are using https://developers.facebook.com/docs/games/acquire/login-for-gaming[Facebook Login for Gaming, window=_blank], you will need to report purchases manually with:
 
