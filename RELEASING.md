@@ -174,6 +174,11 @@ CocoaPods trunk publish). This is the only human touchpoint.
 
 ## After the cut
 
+- Update the docs on `develop`, which the docs site builds from (releases are cut
+  from `<stable>`, so nothing else carries this over). After `deploy_latest`, set
+  `version:` in `docs/antora.yml` to `<ver>` in all three repos, and in teak-unity
+  set the pin examples in `quickstart/install-sdk.adoc` and `upm.adoc` to `<ver>`.
+  Production docs only change when `script/deploy` is run in antora-ui-teak.
 - Close the release's tracking issue (Linear auto-closes if the promote branch
   name carries the id; a direct-push promote has no such branch, so close it
   manually).
