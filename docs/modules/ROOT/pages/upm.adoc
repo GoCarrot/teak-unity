@@ -62,7 +62,7 @@ You will always use version `4.3.18`, even when new versions come out
 }
 ----
 
-You will use any version of `4.3.x`, so if `4.3.1` comes out, your dependency can be updated.
+You will use any version of `4.3.x`, so your dependency can be updated to newer patch releases.
 
 .If you use
 [source, json]
