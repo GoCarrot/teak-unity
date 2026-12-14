@@ -21,7 +21,7 @@
 **** xref:unity::teak-unity-features.adoc#_player_opt_out_preferences[Player Opt-Out Preferences]
 **** xref:unity::teak-unity-features.adoc#_player_properties[Player Properties]
 **** xref:unity::teak-unity-features.adoc#_custom_analytics_events[Custom Analytics Events]
-**** xref:unity::teak-unity-features.adoc#_reporting_facebook_payments_purchases[Payment Reporting]
+**** xref:unity::teak-unity-features.adoc#_payment_reporting[Payment Reporting]
 **** xref:unity::teak-unity-features.adoc#_logout[Logout]
 **** xref:unity::teak-unity-features.adoc#_log_events[Log Events]
 *** Advanced Setup

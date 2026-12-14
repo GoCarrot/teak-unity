@@ -18,7 +18,7 @@ bug:
   - "Android: Non-ASCII text in player properties and events, such as ``é`` or Japanese, now reaches Teak as UTF-8."
   - "Android: Fixed player properties set in quick succession possibly being applied out of order."
   - "iOS: Fixed the build failing with \"There is no XCFramework found\" on the Unity 7 alpha when the Teak SDK is installed from the .unitypackage."
-  - "Unity 6.7 and later: Teak no longer uses the deprecated ``FindFirstObjectByType`` and declares its static state with Unity's lifecycle attributes. With domain reload disabled, Teak's session state now resets each time you enter Play mode."
+  - "Unity 6.7 and later: Teak no longer calls the deprecated ``FindFirstObjectByType``. Earlier Unity versions that mark it deprecated may still show the warning. On 6.7 and later, Teak also declares its static state with Unity's lifecycle attributes. With domain reload disabled, Teak's session state now resets each time you enter Play mode."
   - "iOS: ``OpenSettingsAppToThisAppsSettings`` now opens Settings in games built with the iOS 18 SDK and later. It previously did nothing in those games."
   - "iOS: Fixed a session being reported as over when the game returned to the foreground right after going to the background."
   - "iOS: Fixed the time played in a session not being reported when the game goes to the background while the app is keeping the CPU busy."
